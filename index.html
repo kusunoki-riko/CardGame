@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>残响之塔 · 卡牌爬塔</title>
-  <link rel="stylesheet" href="css/style.css?v=169">
+  <link rel="stylesheet" href="css/style.css?v=174">
 </head>
+
 <body>
   <!-- 内联定位作兜底：即使样式表被浏览器缓存成旧版，画布也不会挤出空白条 -->
   <div id="scene-bg" style="position:fixed;inset:0;z-index:-2;pointer-events:none"></div>
@@ -21,13 +23,15 @@
           <p>身为王国第一女骑士，你自请前往。塔中盘踞的魔物正是入侵的先锋——清剿它们，也是替前线分忧。</p>
           <p>你握着一副最朴素的牌，踏入第一层。用你的牌组、运气与抉择，一层层向上——去取回那件传说之物。</p>
         </div>
-        <input id="seed-input" class="seed-input" type="text" maxlength="24" placeholder="🌱 随机种子（留空则随机）" autocomplete="off">
+        <input id="seed-input" class="seed-input" type="text" maxlength="24" placeholder="🌱 随机种子（留空则随机）"
+          autocomplete="off">
         <!-- 调试：手动开关本局卡包（默认全关，至少开 1 个才能开始）；内容由 screens.js 填充 -->
         <div id="menu-debug" class="menu-debug"></div>
         <div class="menu-actions">
           <button id="menu-start" class="big-btn menu-start">⚔️ 开始攀登</button>
           <button id="menu-codex" class="big-btn">📖 百科</button>
         </div>
+        <button type="button" id="menu-about" class="menu-about">『基于hana(@KGY_HN)的项目二次开发』</button>
       </div>
     </section>
 
@@ -51,7 +55,9 @@
     <!-- ===== 地图 ===== -->
     <section id="screen-map" class="screen">
       <p id="map-subtitle" class="map-hint"></p>
-      <div class="map-wrap"><div id="map-area" class="map-grid"></div></div>
+      <div class="map-wrap">
+        <div id="map-area" class="map-grid"></div>
+      </div>
       <div class="tarot-bar" id="map-tarot-bar"></div>
     </section>
 
@@ -68,19 +74,27 @@
       </div>
 
       <div class="battlefield">
-        <div class="flank flank-left"><div class="tarot-bar" id="tarot-bar"></div></div>
+        <div class="flank flank-left">
+          <div class="tarot-bar" id="tarot-bar"></div>
+        </div>
         <div class="arena">
           <div class="combatant side-player">
             <div class="info" id="player-info"></div>
-            <div class="stage" id="player-stage"><div class="sprite" id="player-sprite"></div></div>
+            <div class="stage" id="player-stage">
+              <div class="sprite" id="player-sprite"></div>
+            </div>
           </div>
           <div class="combatant side-player side-skeleton hidden" id="skeleton-combatant">
             <div class="info" id="skeleton-info"></div>
-            <div class="stage" id="skeleton-stage"><div class="sprite" id="skeleton-sprite"></div></div>
+            <div class="stage" id="skeleton-stage">
+              <div class="sprite" id="skeleton-sprite"></div>
+            </div>
           </div>
           <div class="enemy-group side-enemy" id="enemy-group"></div>
         </div>
-        <div class="flank flank-right"><div class="log" id="log"></div></div>
+        <div class="flank flank-right">
+          <div class="log" id="log"></div>
+        </div>
       </div>
 
       <!-- 底部：能量(左下) / 手牌 / 结束回合(右下) 左右对称 -->
@@ -107,7 +121,9 @@
     <!-- 牌堆 / 牌库查看弹窗（战斗与跑图通用） -->
     <div id="pile-modal" class="modal hidden">
       <div class="modal-box">
-        <div class="modal-head"><h3 id="pile-title"></h3><button id="pile-close">关闭</button></div>
+        <div class="modal-head">
+          <h3 id="pile-title"></h3><button id="pile-close">关闭</button>
+        </div>
         <div id="pile-cards" class="modal-cards"></div>
       </div>
     </div>
@@ -115,7 +131,9 @@
     <!-- 选牌弹窗（升级 / 删牌 / 魔术师等） -->
     <div id="picker-modal" class="modal hidden">
       <div class="modal-box">
-        <div class="modal-head"><h3 id="picker-title"></h3><button id="picker-close">取消</button></div>
+        <div class="modal-head">
+          <h3 id="picker-title"></h3><button id="picker-close">取消</button>
+        </div>
         <div id="picker-cards" class="modal-cards"></div>
       </div>
     </div>
@@ -123,7 +141,9 @@
     <!-- 三选一弹窗（太阳） -->
     <div id="choice-modal" class="modal hidden">
       <div class="modal-box">
-        <div class="modal-head"><h3 id="choice-title"></h3><button id="choice-close">取消</button></div>
+        <div class="modal-head">
+          <h3 id="choice-title"></h3><button id="choice-close">取消</button>
+        </div>
         <div id="choice-options" class="choice-options"></div>
       </div>
     </div>
@@ -131,7 +151,9 @@
     <!-- 宝石工作台（免费镶嵌：选背包宝石 → 选有空孔的卡） -->
     <div id="bench-modal" class="modal hidden">
       <div class="modal-box bench-box">
-        <div class="modal-head"><h3>💎 宝石工作台 · 镶嵌免费</h3><button id="bench-close">关闭</button></div>
+        <div class="modal-head">
+          <h3>💎 宝石工作台 · 镶嵌免费</h3><button id="bench-close">关闭</button>
+        </div>
         <div id="bench-body" class="bench-body"></div>
       </div>
     </div>
@@ -139,15 +161,36 @@
     <!-- 调试菜单：构建一颗任意词条的宝石并加入背包（词条按主题分类便于查找） -->
     <div id="debug-modal" class="modal hidden">
       <div class="modal-box debug-box">
-        <div class="modal-head"><h3>🐞 调试 · 自定义宝石</h3><button id="debug-close">关闭</button></div>
+        <div class="modal-head">
+          <h3>🐞 调试 · 自定义宝石</h3><button id="debug-close">关闭</button>
+        </div>
         <div id="debug-body" class="debug-body"></div>
+      </div>
+    </div>
+
+    <!-- 关于：主页左下角声明 -->
+    <div id="about-modal" class="modal hidden">
+      <div class="modal-box about-box">
+        <div class="modal-head">
+          <h3>关于</h3><button type="button" id="about-close">关闭</button>
+        </div>
+        <div class="about-body">
+          <p>本项目基于hana的项目fork 二次开发。</p>
+          <p>如果你想了解她：<a href="https://椛.みんな/" target="_blank" rel="noopener noreferrer">https://椛.みんな/</a></p>
+          <p>源项目链接：<a href="https://github.com/HKGY/CardGame" target="_blank"
+              rel="noopener noreferrer">https://github.com/HKGY/CardGame</a></p>
+          <p>本项目源码：<a href="https://github.com/kusunoki-riko/CardGame" target="_blank"
+              rel="noopener noreferrer">https://github.com/kusunoki-riko/CardGame</a></p>
+        </div>
       </div>
     </div>
 
     <!-- 百科大全 -->
     <div id="codex-modal" class="modal hidden">
       <div class="modal-box codex-box">
-        <div class="modal-head"><h3>📖 百科大全</h3><button id="codex-close">关闭</button></div>
+        <div class="modal-head">
+          <h3>📖 百科大全</h3><button id="codex-close">关闭</button>
+        </div>
         <div class="codex-tabs">
           <button class="codex-tab" id="codex-tab-affix">词条</button>
           <button class="codex-tab" id="codex-tab-pack">卡包</button>
@@ -161,23 +204,24 @@
   </div>
 
   <!-- 加载顺序：数据 -> 引擎 -> 贴图/界面 -> 入口（都挂在 window.CG 上） -->
-  <script src="js/util/rng.js?v=169"></script>
-  <script src="js/data/cards.js?v=169"></script>
-  <script src="js/data/affixes.js?v=169"></script>
-  <script src="js/data/affix-vp.js?v=169"></script>
-  <script src="js/data/tarot.js?v=169"></script>
-  <script src="js/data/relics.js?v=169"></script>
-  <script src="js/data/config.js?v=169"></script>
-  <script src="js/data/enemies.js?v=169"></script>
-  <script src="js/engine/effects.js?v=169"></script>
-  <script src="js/engine/game.js?v=169"></script>
-  <script src="js/engine/run.js?v=169"></script>
-  <script src="js/ui/sprites.js?v=169"></script>
-  <script src="js/ui/audio.js?v=169"></script>
-  <script src="js/ui/music.js?v=169"></script>
-  <script src="js/ui/background.js?v=169"></script>
-  <script src="js/ui/render.js?v=169"></script>
-  <script src="js/ui/screens.js?v=169"></script>
-  <script src="js/main.js?v=169"></script>
+  <script src="js/util/rng.js?v=174"></script>
+  <script src="js/data/cards.js?v=174"></script>
+  <script src="js/data/affixes.js?v=174"></script>
+  <script src="js/data/affix-vp.js?v=174"></script>
+  <script src="js/data/tarot.js?v=174"></script>
+  <script src="js/data/relics.js?v=174"></script>
+  <script src="js/data/config.js?v=174"></script>
+  <script src="js/data/enemies.js?v=174"></script>
+  <script src="js/engine/effects.js?v=174"></script>
+  <script src="js/engine/game.js?v=174"></script>
+  <script src="js/engine/run.js?v=174"></script>
+  <script src="js/ui/sprites.js?v=174"></script>
+  <script src="js/ui/audio.js?v=174"></script>
+  <script src="js/ui/music.js?v=174"></script>
+  <script src="js/ui/background.js?v=174"></script>
+  <script src="js/ui/render.js?v=174"></script>
+  <script src="js/ui/screens.js?v=174"></script>
+  <script src="js/main.js?v=174"></script>
 </body>
+
 </html>

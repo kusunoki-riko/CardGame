@@ -99,6 +99,9 @@ window.CG = window.CG || {};
     $('menu-start').addEventListener('click', startGame);
     $('menu-codex').addEventListener('click', () => openCodex());
     $('menu-debug').addEventListener('click', onMenuDebugClick);
+    $('menu-about').addEventListener('click', () => $('about-modal').classList.remove('hidden'));
+    $('about-close').addEventListener('click', () => $('about-modal').classList.add('hidden'));
+    $('about-modal').addEventListener('click', e => { if (e.target.id === 'about-modal') $('about-modal').classList.add('hidden'); });
 
     // 调试菜单（自定义宝石 → 背包）
     $('debug-btn').addEventListener('click', openDebug);
@@ -129,17 +132,21 @@ window.CG = window.CG || {};
     const diffBtns = ((CG.CONFIG.difficulty && CG.CONFIG.difficulty.options) || [1])
       .map(v => `<button class="diff-opt ${v === m ? 'on' : ''}" data-diff="${v}">${(+v).toFixed(1)}</button>`).join('');
     box.innerHTML =
-      `<div class="menu-debug-head">🎓 选择<b>职业</b>（决定初始牌组 + 本局主题包组合；可在下方微调主题）</div>
-       <div class="menu-class-opts">${classBtns}</div>
-       <div class="menu-debug-head">⚔️ <b>敌人强度</b> M（敌人血量/伤害/力量等 ×M，越低越易；默认 0.7）</div>
-       <div class="menu-diff-opts">${diffBtns}</div>
-       <div class="menu-debug-head">🎴 选择本局<b>主题</b>（选定的主题会融合成一个「融合包」，本局所有扩充包都从中混合产出）</div>
-       <div class="menu-debug-packs">${toggles}</div>
-       <div class="menu-debug-sub">已选 ${debugPacks.size} 个 → 🌀 融合包${names.length ? '：' + names.join(' · ') : '（至少选 1 个）'}</div>
-       <div class="menu-debug-tools">
-         <button data-dbg="all">全选</button>
-         <button data-dbg="none">清空</button>
-         <button data-dbg="random">🎲 基础 + 随机 3</button>
+      `<div class="menu-col-setup">
+         <div class="menu-debug-head">🎓 选择<b>职业</b>（决定初始牌组 + 本局主题包组合；可在下方微调主题）</div>
+         <div class="menu-class-opts">${classBtns}</div>
+         <div class="menu-debug-head">⚔️ <b>敌人强度</b> M（敌人血量/伤害/力量等 ×M，越低越易；默认 0.7）</div>
+         <div class="menu-diff-opts">${diffBtns}</div>
+       </div>
+       <div class="menu-col-themes">
+         <div class="menu-debug-head">🎴 选择本局<b>主题</b>（选定的主题会融合成一个「融合包」，本局所有扩充包都从中混合产出）</div>
+         <div class="menu-debug-packs">${toggles}</div>
+         <div class="menu-debug-sub">已选 ${debugPacks.size} 个 → 🌀 融合包${names.length ? '：' + names.join(' · ') : '（至少选 1 个）'}</div>
+         <div class="menu-debug-tools">
+           <button data-dbg="all">全选</button>
+           <button data-dbg="none">清空</button>
+           <button data-dbg="random">🎲 基础 + 随机 3</button>
+         </div>
        </div>`;
     syncMenuStart();
   }

@@ -84,11 +84,11 @@ body::before {
 }
 
 
-/* ===== 开始菜单（限定一屏内：超出部分由卡包列表内部滚动吸收，开始按钮始终可见） ===== */
+/* ===== 开始菜单：内容按顺序往下排，按钮跟在主题后面，不浮在选项上 ===== */
 #screen-menu.active { display: flex; flex-direction: column; min-height: calc(100vh - 32px); }
-.menu { width: 100%; max-width: 640px; margin: auto; padding: 2.2vh 4px; max-height: calc(100vh - 28px);
+.menu { width: 100%; max-width: 640px; margin: auto; padding: 2.2vh 4px calc(36px + env(safe-area-inset-bottom));
   text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-.menu > * { flex-shrink: 0; }                 /* 各区块默认不压缩，只让卡包列表伸缩+滚动 */
+.menu > * { flex-shrink: 0; }
 .menu-title { font-size: clamp(32px, 6vw, 46px); margin: 0; letter-spacing: 8px; font-weight: 900;
   background: linear-gradient(#ffe9a8, #f0c040 55%, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 4px 24px #f0c04033; }
@@ -102,11 +102,11 @@ body::before {
 .seed-input::placeholder { color: var(--muted); }
 .run-seed { color: #9fd4a0; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
 
-/* 开始菜单·调试卡包选择：卡包网格 flex 伸缩 + 内部滚动，吸收超出的高度 */
-.menu-debug { width: 100%; max-width: 560px; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+/* 开始菜单·调试卡包选择：全部展开，由页面滚动，避免压住下方按钮 */
+.menu-debug { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 6px; }
 .menu-debug-head { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .menu-debug-sub { color: var(--ink); font-size: 12px; line-height: 1.4; text-align: center; opacity: .85; }
-.menu-debug-packs { flex: 1 1 auto; min-height: 56px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; align-content: flex-start; padding: 2px; }
+.menu-debug-packs { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; align-content: flex-start; padding: 2px; }
 .pack-toggle { --oct-fill: #1c1f2c; --radius: 12px; font-size: 12px; font-weight: 700; padding: 6px 10px; opacity: .5; filter: grayscale(.55); }
 .pack-toggle.on { opacity: 1; filter: none; outline: 2px solid color-mix(in srgb, var(--pk) 78%, transparent); outline-offset: -2px;
   box-shadow: 0 0 12px color-mix(in srgb, var(--pk) 45%, transparent) !important; }
@@ -122,6 +122,40 @@ body::before {
 .class-opt.on { opacity: 1; outline: 2px solid color-mix(in srgb, #9a7ad0 82%, transparent); outline-offset: -2px;
   box-shadow: 0 0 12px color-mix(in srgb, #9a7ad0 45%, transparent) !important; }
 /* 开始 → 地图：菜单整体上滑淡出，地图随后自下而上滑入（画面向上移动） */
+.menu-about { align-self: flex-start; max-width: 100%;
+  font-size: 12px; font-weight: 700; letter-spacing: .4px; padding: 8px 12px; --radius: 12px; opacity: .88; text-align: left; }
+.menu-col-setup, .menu-col-themes { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+/* 宽屏：左栏开局，右栏主题，别再在中间挤一条手机宽 */
+@media (min-width: 900px) {
+  .menu { max-width: 100%; display: grid;
+    grid-template-columns: minmax(340px, 0.86fr) minmax(460px, 1.14fr);
+    grid-template-areas:
+      "title themes"
+      "sub themes"
+      "story themes"
+      "seed themes"
+      "setup themes"
+      "actions themes"
+      "about themes";
+    column-gap: 36px; row-gap: 10px; align-items: start; justify-items: stretch; }
+  .menu-debug { display: contents; }
+  .menu-title { grid-area: title; }
+  .menu-sub { grid-area: sub; }
+  .menu-story { grid-area: story; }
+  .seed-input { grid-area: seed; max-width: none; width: 100%; }
+  .menu-col-setup { grid-area: setup; }
+  .menu-actions { grid-area: actions; justify-self: center; }
+  .menu-about { grid-area: about; justify-self: start; }
+  .menu-col-themes { grid-area: themes; }
+  .menu-class-opts, .menu-debug-packs, .menu-diff-opts, .menu-col-themes .menu-debug-tools { justify-content: flex-start; }
+  .menu-col-themes .menu-debug-sub { text-align: left; }
+}
+.about-box { width: min(520px, 92vw); --oct-fill: #161922;
+  background: #161922 !important; }
+.about-body { font-size: 14px; line-height: 1.75; text-align: left; }
+.about-body p { margin: 0 0 10px; }
+.about-body p:last-child { margin: 0; }
+.about-body a { color: var(--block); word-break: break-all; }
 #screen-menu.menu-exit { animation: menu-rise-out .38s cubic-bezier(.45,0,.55,1) forwards; }
 @keyframes menu-rise-out { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-12vh); opacity: 0; } }
 #screen-map.map-rise { animation: map-rise-in .55s cubic-bezier(.18,.82,.3,1); }
@@ -897,6 +931,7 @@ button, .big-btn, .end-turn, .tarot-btn, .buy-btn { text-shadow: 0 1px 2px #0008
   .menu-story { font-size: 13px; padding: 14px 16px; line-height: 1.7; }
   .menu-actions { flex-direction: column; width: 78%; }
   .menu-actions .big-btn { width: 100%; }
+  .menu-about { font-size: 11px; padding: 7px 10px; }
 
   .modal-box { width: 96vw; padding: 14px; }
   .codex-box { width: 96vw; }
