@@ -95,7 +95,7 @@ window.CG = window.CG || {};
     $('codex-modal').addEventListener('click', e => { if (e.target.id === 'codex-modal') $('codex-modal').classList.add('hidden'); });
     CODEX_TABS.forEach(t => $('codex-tab-' + t).addEventListener('click', () => renderCodex(t)));
 
-    // 开始菜单（含调试卡包选择）
+    // 开始菜单（职业/难度 + 调试卡包弹窗）
     $('menu-start').addEventListener('click', startGame);
     $('menu-codex').addEventListener('click', () => openCodex());
     $('menu-debug').addEventListener('click', onMenuDebugClick);
@@ -103,11 +103,19 @@ window.CG = window.CG || {};
     $('about-close').addEventListener('click', () => $('about-modal').classList.add('hidden'));
     $('about-modal').addEventListener('click', e => { if (e.target.id === 'about-modal') $('about-modal').classList.add('hidden'); });
 
-    // 调试菜单（自定义宝石 → 背包）
-    $('debug-btn').addEventListener('click', openDebug);
-    $('debug-close').addEventListener('click', closeDebug);
-    $('debug-modal').addEventListener('click', e => { if (e.target.id === 'debug-modal') closeDebug(); });
-    $('debug-body').addEventListener('click', onDebugClick);
+    // 调试菜单（自定义主题卡包 + 自定义宝石 → 背包；仅 ?debug=1 开启）
+    if (CG.DEBUG) {
+      $('menu-custom').classList.remove('hidden');
+      $('menu-custom').addEventListener('click', () => { renderMenuDebug(); $('pack-modal').classList.remove('hidden'); });
+      $('pack-close').addEventListener('click', () => $('pack-modal').classList.add('hidden'));
+      $('pack-modal').addEventListener('click', e => { if (e.target.id === 'pack-modal') $('pack-modal').classList.add('hidden'); });
+      $('pack-picker').addEventListener('click', onMenuDebugClick);
+      $('debug-btn').classList.remove('hidden');
+      $('debug-btn').addEventListener('click', openDebug);
+      $('debug-close').addEventListener('click', closeDebug);
+      $('debug-modal').addEventListener('click', e => { if (e.target.id === 'debug-modal') closeDebug(); });
+      $('debug-body').addEventListener('click', onDebugClick);
+    }
   }
 
   // ---------- 开始菜单·调试：手动开关本局卡包 ----------
@@ -129,24 +137,23 @@ window.CG = window.CG || {};
     }).join('');
     const names = getSelectedPacks().map(id => CG.PACKS[id].name);
     const m = getSelectedM();
+    const fmtM = v => { const n = +v; return Math.abs(n * 10 - Math.round(n * 10)) < 1e-6 ? n.toFixed(1) : String(n); };
     const diffBtns = ((CG.CONFIG.difficulty && CG.CONFIG.difficulty.options) || [1])
-      .map(v => `<button class="diff-opt ${v === m ? 'on' : ''}" data-diff="${v}">${(+v).toFixed(1)}</button>`).join('');
+      .map(v => `<button class="diff-opt ${v === m ? 'on' : ''}" data-diff="${v}">${fmtM(v)}</button>`).join('');
     box.innerHTML =
-      `<div class="menu-col-setup">
-         <div class="menu-debug-head">🎓 选择<b>职业</b>（决定初始牌组 + 本局主题包组合；可在下方微调主题）</div>
-         <div class="menu-class-opts">${classBtns}</div>
-         <div class="menu-debug-head">⚔️ <b>敌人强度</b> M（敌人血量/伤害/力量等 ×M，越低越易；默认 0.7）</div>
-         <div class="menu-diff-opts">${diffBtns}</div>
-       </div>
-       <div class="menu-col-themes">
-         <div class="menu-debug-head">🎴 选择本局<b>主题</b>（选定的主题会融合成一个「融合包」，本局所有扩充包都从中混合产出）</div>
-         <div class="menu-debug-packs">${toggles}</div>
-         <div class="menu-debug-sub">已选 ${debugPacks.size} 个 → 🌀 融合包${names.length ? '：' + names.join(' · ') : '（至少选 1 个）'}</div>
-         <div class="menu-debug-tools">
-           <button data-dbg="all">全选</button>
-           <button data-dbg="none">清空</button>
-           <button data-dbg="random">🎲 基础 + 随机 3</button>
-         </div>
+      `<div class="menu-debug-head">🎓 选择<b>职业</b>（决定初始牌组；主题在「自定义」里改）</div>
+       <div class="menu-class-opts">${classBtns}</div>
+       <div class="menu-debug-head">⚔️ <b>敌人强度</b> M（敌人血量/伤害/力量等 ×M，越低越易；默认 ${fmtM(diffDefault())}）</div>
+       <div class="menu-diff-opts">${diffBtns}</div>`;
+    const picker = $('pack-picker');
+    if (picker) picker.innerHTML =
+      `<div class="menu-debug-head">🎴 选择本局<b>主题</b>（融合成一个「融合包」，本局所有扩充包都从中混合产出）</div>
+       <div class="menu-debug-packs">${toggles}</div>
+       <div class="menu-debug-sub">已选 ${debugPacks.size} 个 → 🌀 融合包${names.length ? '：' + names.join(' · ') : '（至少选 1 个）'}</div>
+       <div class="menu-debug-tools">
+         <button data-dbg="all">全选</button>
+         <button data-dbg="none">清空</button>
+         <button data-dbg="random">🎲 基础 + 随机 3</button>
        </div>`;
     syncMenuStart();
   }

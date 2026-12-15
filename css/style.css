@@ -84,16 +84,16 @@ body::before {
 }
 
 
-/* ===== 开始菜单：内容按顺序往下排，按钮跟在主题后面，不浮在选项上 ===== */
+/* ===== 开始菜单：主内容居中、放宽；卡包在「自定义」弹窗里 ===== */
 #screen-menu.active { display: flex; flex-direction: column; min-height: calc(100vh - 32px); }
-.menu { width: 100%; max-width: 640px; margin: auto; padding: 2.2vh 4px calc(36px + env(safe-area-inset-bottom));
+.menu { width: min(1080px, 94vw); margin: auto; padding: 2.2vh 4px calc(36px + env(safe-area-inset-bottom));
   text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .menu > * { flex-shrink: 0; }
 .menu-title { font-size: clamp(32px, 6vw, 46px); margin: 0; letter-spacing: 8px; font-weight: 900;
   background: linear-gradient(#ffe9a8, #f0c040 55%, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 4px 24px #f0c04033; }
 .menu-sub { margin: -4px 0 2px; color: var(--muted); letter-spacing: 3px; }
-.menu-story { --oct-fill: #1c1f2c; --oct-rim: #46506f; --radius: 20px; width: 100%; padding: 12px 18px; line-height: 1.6; font-size: 13px; color: #cfd4e4; text-align: left; }
+.menu-story { --oct-fill: #1c1f2c; --oct-rim: #46506f; --radius: 20px; width: 100%; padding: 12px 18px; line-height: 1.6; font-size: 13px; color: #cfd4e4; text-align: center; }
 .menu-story p { margin: 0 0 6px; }
 .menu-story p:last-child { margin: 0; }
 .menu-actions { display: flex; gap: 14px; margin-top: 2px; }
@@ -103,7 +103,7 @@ body::before {
 .run-seed { color: #9fd4a0; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
 
 /* 开始菜单·调试卡包选择：全部展开，由页面滚动，避免压住下方按钮 */
-.menu-debug { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 6px; }
+.menu-debug { width: 100%; display: flex; flex-direction: column; gap: 6px; }
 .menu-debug-head { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .menu-debug-sub { color: var(--ink); font-size: 12px; line-height: 1.4; text-align: center; opacity: .85; }
 .menu-debug-packs { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; align-content: flex-start; padding: 2px; }
@@ -124,32 +124,8 @@ body::before {
 /* 开始 → 地图：菜单整体上滑淡出，地图随后自下而上滑入（画面向上移动） */
 .menu-about { align-self: flex-start; max-width: 100%;
   font-size: 12px; font-weight: 700; letter-spacing: .4px; padding: 8px 12px; --radius: 12px; opacity: .88; text-align: left; }
-.menu-col-setup, .menu-col-themes { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-/* 宽屏：左栏开局，右栏主题，别再在中间挤一条手机宽 */
-@media (min-width: 900px) {
-  .menu { max-width: 100%; display: grid;
-    grid-template-columns: minmax(340px, 0.86fr) minmax(460px, 1.14fr);
-    grid-template-areas:
-      "title themes"
-      "sub themes"
-      "story themes"
-      "seed themes"
-      "setup themes"
-      "actions themes"
-      "about themes";
-    column-gap: 36px; row-gap: 10px; align-items: start; justify-items: stretch; }
-  .menu-debug { display: contents; }
-  .menu-title { grid-area: title; }
-  .menu-sub { grid-area: sub; }
-  .menu-story { grid-area: story; }
-  .seed-input { grid-area: seed; max-width: none; width: 100%; }
-  .menu-col-setup { grid-area: setup; }
-  .menu-actions { grid-area: actions; justify-self: center; }
-  .menu-about { grid-area: about; justify-self: start; }
-  .menu-col-themes { grid-area: themes; }
-  .menu-class-opts, .menu-debug-packs, .menu-diff-opts, .menu-col-themes .menu-debug-tools { justify-content: flex-start; }
-  .menu-col-themes .menu-debug-sub { text-align: left; }
-}
+.pack-box { width: min(1040px, 96vw); --oct-fill: #161922; background: #161922 !important; }
+.pack-picker { overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; }
 .about-box { width: min(520px, 92vw); --oct-fill: #161922;
   background: #161922 !important; }
 .about-body { font-size: 14px; line-height: 1.75; text-align: left; }
@@ -519,6 +495,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .board-side .end-turn { width: 100%; padding: 18px 8px; font-size: 17px; font-weight: 800; line-height: 1.25; }
 /* 调试按钮：直接赢得战斗（紫色，明显区别于绿色结束回合） */
 .board-side .debug-win { width: 100%; padding: 8px; font-size: 12.5px; font-weight: 700; --oct-fill: #4a3a5a; --oct-rim: #b483d6; opacity: .92; }
+#menu-custom.hidden, #debug-btn.hidden, .board-side .debug-win.hidden { display: none; }
 .board-side .pile { width: 100%; }
 .board-side .energy { width: 100%; aspect-ratio: 1 / 1; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
 

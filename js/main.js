@@ -148,7 +148,7 @@ window.CG = window.CG || {};
     onCraftPick(uid) { if (battle) battle.craftChoose(uid); },   // 炼药：选兽血（null=跳过/粗熬）
     onCraftCancel() { if (battle) battle.craftCancel(); },
     onPickCard(uid) { if (battle) battle.pickResolve(uid); },    // 消耗包：燃烧/重生 选牌（null=跳过）
-    onDebugWin() { if (battle) battle.debugWin(); },   // 调试按钮：直接赢得本场战斗
+    onDebugWin() { if (CG.DEBUG && battle) battle.debugWin(); },   // 调试按钮：直接赢得本场战斗
   };
 
   // 静音开关（顶栏 + 战斗顶栏两个按钮共用一个状态）
@@ -174,7 +174,7 @@ window.CG = window.CG || {};
       // 宝石工作台（免费镶嵌）
       onInstallGem:   (gemUid, cardUid) => run.installGemInv(gemUid, cardUid),
       // 调试菜单：把自定义宝石加入背包
-      onDebugAddGem:  affixes => run.debugAddGem(affixes),
+      onDebugAddGem:  affixes => (CG.DEBUG ? run.debugAddGem(affixes) : null),
       // 事件祭坛（宝石）
       onAltarInstall: (gemUid, cardUid) => run.altarInstall(gemUid, cardUid),
       onAltarPurify:  gemUid => run.altarPurify(gemUid),

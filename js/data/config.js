@@ -1,5 +1,9 @@
 window.CG = window.CG || {};
 
+// 调试开关：默认关闭，仅在 URL 带 ?debug=1 时开启
+CG.DEBUG = typeof window !== 'undefined' && !!window.location &&
+  new URLSearchParams(window.location.search).get('debug') === '1';
+
 /* ===========================================================================
  *  进度 / 经济参数 —— 平衡数值集中在这里，方便调整。
  * ===========================================================================
